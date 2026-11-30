@@ -1,0 +1,142 @@
+{
+  "medians": {
+    "first_term_gpa": 3.1560870000000003,
+    "second_term_gpa": 3.0444665,
+    "high_school_average": 78.0,
+    "math_score": 33.0
+  },
+  "modes": {
+    "first_language": 1.0,
+    "funding": 2.0,
+    "fast_track": 2.0,
+    "coop": 2.0,
+    "residency": 1.0,
+    "gender": 2.0,
+    "prev_education": 1.0,
+    "age_group": 3.0,
+    "english_grade": 9.0
+  },
+  "vocab": {
+    "first_language": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "funding": [
+      1.0,
+      2.0,
+      4.0,
+      5.0,
+      8.0
+    ],
+    "fast_track": [
+      1.0,
+      2.0
+    ],
+    "coop": [
+      1.0,
+      2.0
+    ],
+    "residency": [
+      1.0,
+      2.0
+    ],
+    "gender": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "prev_education": [
+      0.0,
+      1.0,
+      2.0
+    ],
+    "age_group": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      5.0,
+      6.0,
+      7.0,
+      8.0
+    ],
+    "english_grade": [
+      1.0,
+      2.0,
+      3.0,
+      4.0,
+      7.0,
+      8.0,
+      9.0,
+      10.0
+    ]
+  },
+  "means": [
+    2.8760254676616928,
+    2.862143223383085,
+    77.76318407960198,
+    32.83482587064677,
+    -0.01388224427860698,
+    0.11044776119402985,
+    0.5203980099502488,
+    0.32238805970149254
+  ],
+  "stds": [
+    1.1621806693436885,
+    1.0583922288576548,
+    8.475991132754467,
+    8.838213113482325,
+    0.9582062935155042,
+    0.31344705013966667,
+    0.4995837479242796,
+    0.46739062748776067
+  ],
+  "feature_names": [
+    "first_term_gpa",
+    "second_term_gpa",
+    "high_school_average",
+    "math_score",
+    "gpa_change",
+    "second_term_gpa_missing",
+    "high_school_average_missing",
+    "math_score_missing",
+    "first_language=1",
+    "first_language=2",
+    "first_language=3",
+    "funding=1",
+    "funding=2",
+    "funding=4",
+    "funding=5",
+    "funding=8",
+    "fast_track=1",
+    "fast_track=2",
+    "coop=1",
+    "coop=2",
+    "residency=1",
+    "residency=2",
+    "gender=1",
+    "gender=2",
+    "gender=3",
+    "prev_education=0",
+    "prev_education=1",
+    "prev_education=2",
+    "age_group=1",
+    "age_group=2",
+    "age_group=3",
+    "age_group=4",
+    "age_group=5",
+    "age_group=6",
+    "age_group=7",
+    "age_group=8",
+    "english_grade=1",
+    "english_grade=2",
+    "english_grade=3",
+    "english_grade=4",
+    "english_grade=7",
+    "english_grade=8",
+    "english_grade=9",
+    "english_grade=10"
+  ],
+  "threshold": 0.5
+}
