@@ -1,0 +1,5 @@
+Flask>=3.0
+flask-cors>=4.0
+# Required by /model/predict.py (PersistencePredictor)
+tensorflow>=2.15
+pandas
