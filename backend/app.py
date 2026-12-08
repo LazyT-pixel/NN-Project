@@ -1,6 +1,7 @@
 from flask import Flask, jsonify
 from flask_cors import CORS
 
+import config
 from controllers.prediction_controller import bp as predictions_bp
 from models.db import init_db
 from services.model_service import model_service
@@ -32,4 +33,5 @@ def create_app():
 app = create_app()
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5000, debug=True)
+    # localhost only: the debugger must never be reachable from the network
+    app.run(host="127.0.0.1", port=5000, debug=config.DEBUG)

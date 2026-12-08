@@ -3,6 +3,8 @@
 Field rules come from "Description of Variables.docx" in the project folder.
 """
 
+import math
+
 
 class ValidationError(ValueError):
     pass
@@ -41,7 +43,7 @@ def validate_payload(payload):
             continue
         try:
             value = _coerce(value, spec["type"])
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
             kind = "number" if spec["type"] is float else "integer"
             errors.append(f'"{field}" must be a {kind}')
             continue
@@ -67,6 +69,8 @@ def _coerce(value, to_type):
         raise ValueError("boolean is not numeric")
     if isinstance(value, str):
         value = float(value)
+    if not math.isfinite(float(value)):          # NaN / Infinity would pass the range check
+        raise ValueError("not a finite number")
     if to_type is int:
         if float(value) != int(value):
             raise ValueError("expected integer")

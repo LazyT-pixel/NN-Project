@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import contextmanager
 
 import config
 
@@ -27,10 +28,16 @@ CREATE TABLE IF NOT EXISTS predictions (
 """
 
 
+@contextmanager
 def get_connection():
+    """Open a connection, commit on success (roll back on error), and always close it."""
     conn = sqlite3.connect(config.DB_PATH)
     conn.row_factory = sqlite3.Row
-    return conn
+    try:
+        with conn:
+            yield conn
+    finally:
+        conn.close()
 
 
 def init_db():

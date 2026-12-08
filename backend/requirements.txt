@@ -1,5 +1,6 @@
 Flask>=3.0
 flask-cors>=4.0
-# Required by /model/predict.py (PersistencePredictor)
-tensorflow>=2.15
+# Required by /model/predict.py (PersistencePredictor).
+# Needs Keras 3 (TF >= 2.16) to load the saved model. Use Python 3.10-3.12.
+tensorflow>=2.16
 pandas
