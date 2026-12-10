@@ -29,3 +29,11 @@ FEATURE_ORDER = [
 ]
 
 LABELS = {0: "At risk", 1: "Likely to persist"}
+
+# The mock predictor is for frontend work without TensorFlow ONLY. It is off by
+# default so the server refuses to start instead of silently serving fake
+# predictions. Enable with:  ALLOW_MOCK=1 python app.py
+ALLOW_MOCK = os.environ.get("ALLOW_MOCK") == "1"
+
+# Flask debug mode (interactive debugger) - only ever on localhost.
+DEBUG = os.environ.get("FLASK_DEBUG") == "1"

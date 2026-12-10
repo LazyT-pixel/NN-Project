@@ -5,14 +5,25 @@ and stores every prediction in a local SQLite database for the admin page.
 
 ## Setup
 
+Use **Python 3.10–3.12** (TensorFlow has no build for 3.14 yet).
+
 ```bash
 cd backend
+python -m venv venv
+venv\Scripts\activate          # Mac/Linux: source venv/bin/activate
 pip install -r requirements.txt
 python app.py
 ```
 
-The API runs on `http://localhost:5000`. `tensorflow` is only needed once the
-real model file exists — the API works without it in mock mode.
+The API runs on `http://localhost:5000`. If the trained model can't be loaded
+(TensorFlow missing or too old, or `model/artifacts` missing), the server
+**refuses to start** and prints why, so a demo never runs on fake predictions.
+
+For frontend work without TensorFlow only: `ALLOW_MOCK=1 python app.py`
+(PowerShell: `$env:ALLOW_MOCK="1"; python app.py`) uses a fake formula and prints a warning.
+Debugger: `FLASK_DEBUG=1 python app.py` (localhost only).
+
+Tests: `python test_api.py` (no running server needed; uses a temporary database).
 
 ## Endpoints
 

@@ -4,9 +4,10 @@ Aidan's model/predict.py exposes PersistencePredictor, which handles all
 preprocessing (imputation, one-hot encoding, missing-value flags) exactly
 as in training. We load it once at startup and reuse it per request.
 
-If the artifacts or TensorFlow are missing (e.g. a fresh checkout before
-the model folder exists), the service falls back to a deterministic mock
-so the API still works end-to-end.
+If the artifacts or TensorFlow are missing, the server refuses to start,
+so a demo can never run on fake predictions by accident. For frontend
+work without TensorFlow, start with ALLOW_MOCK=1 to use a deterministic
+mock instead (a loud warning is printed).
 """
 
 import math
@@ -21,6 +22,17 @@ class ModelService:
         self.predictor = None
         self.load_error = None
         self._load()
+        if self.predictor is None:
+            if not config.ALLOW_MOCK:
+                raise RuntimeError(
+                    "Could not load the trained model: " + str(self.load_error) + "\n"
+                    "Check that TensorFlow >= 2.16 is installed (Python 3.10-3.12) and that "
+                    "model/artifacts exists. To run with a FAKE model for frontend work only, "
+                    "start with ALLOW_MOCK=1."
+                )
+            print("\n" + "!" * 70 +
+                  "\n  WARNING: MOCK MODE - predictions are FAKE (not the neural network)."
+                  f"\n  Reason: {self.load_error}\n" + "!" * 70 + "\n", file=sys.stderr)
 
     @property
     def mode(self):
