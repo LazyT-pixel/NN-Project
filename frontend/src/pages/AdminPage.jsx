@@ -14,7 +14,7 @@ function formatDate(value) {
   if (!value) return '—'
   // SQLite datetime('now') is UTC without a timezone marker.
   const d = new Date(value.includes('T') ? value : `${value.replace(' ', 'T')}Z`)
-  return Number.isNaN(d.getTime()) ? value : d.toLocaleString()
+  return Number.isNaN(d.getTime()) ? value : d.toLocaleString([], { dateStyle: 'short', timeStyle: 'short' })
 }
 
 function toCsv(rows) {
