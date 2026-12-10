@@ -67,9 +67,10 @@ the `MODEL_DIR` env var). It loads `artifacts/persistence_model.keras` +
 `artifacts/preprocessing.json` once, then handles all imputation/encoding
 exactly as in training.
 
-If the artifacts or TensorFlow aren't available, `services/model_service.py`
-falls back to a deterministic mock prediction so the API still works —
-check `GET /model/status` to see which mode is active (`keras` vs `mock`).
+If the artifacts or TensorFlow aren't available, the server **refuses to
+start** and prints the reason. A deterministic mock is only used when
+started with `ALLOW_MOCK=1` (frontend work without TensorFlow); check
+`GET /model/status` to see which mode is active (`keras` vs `mock`).
 
 Note: in the training data a missing `second_term_gpa` almost always means
 the student left, so a null there will predict **At risk** nearly every
@@ -83,6 +84,6 @@ config.py                         paths, feature order, constants
 controllers/prediction_controller.py   routes (view layer)
 models/db.py                      SQLite schema + connections
 models/prediction_repository.py   prediction CRUD
-services/model_service.py         Keras loading + prediction (mock fallback)
+services/model_service.py         Keras loading + prediction (mock only with ALLOW_MOCK=1)
 services/validation.py            request validation rules
 ```
